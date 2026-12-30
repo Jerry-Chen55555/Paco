@@ -1,35 +1,104 @@
 [gd_scene format=3 uid="uid://dam8u1bqfgq28"]
 
 [ext_resource type="Script" uid="uid://pwntkblytyo3" path="res://Scripts/player.gd" id="1_p0ug0"]
+[ext_resource type="Texture2D" uid="uid://dxhpejyq75jg4" path="res://Art/Player.png" id="2_rhonb"]
 [ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_vv1ll"]
 [ext_resource type="Script" uid="uid://bccdvt6e5d88m" path="res://Scenes/camera_2d.gd" id="3_qge4x"]
+[ext_resource type="Script" uid="uid://vvowlgykox02" path="res://Scenes/spike.gd" id="4_vv1ll"]
+[ext_resource type="Texture2D" uid="uid://cxn3l18mb3g1f" path="res://Art/Spike.png" id="6_rhonb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ighom"]
-size = Vector2(63, 64)
+size = Vector2(18, 28)
+
+[sub_resource type="Animation" id="Animation_vv1ll"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_qge4x"]
+resource_name = "die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.43333334, 0.6666667, 0.96666664),
+"transitions": PackedFloat32Array(0.5358868, 1.8660648, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2, -61), Vector2(0.99998474, 33), Vector2(4.9999995, 213), Vector2(4.9999967, 452)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.43333334, 0.6666667, 0.96666664),
+"transitions": PackedFloat32Array(0.5358868, 1.8660648, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0251757, 2.662517, 4.627222, 6.693015]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rhonb"]
+_data = {
+&"RESET": SubResource("Animation_vv1ll"),
+&"die": SubResource("Animation_qge4x")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_esy5e"]
 size = Vector2(503, 46)
 
 [node name="Node2D" type="Node2D" unique_id=795455253]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player") groups=["Player"]]
 script = ExtResource("1_p0ug0")
-speed = 200.0
-accel = 1000.0
-jump_velocity = 400.0
+speed = 150.0
+accel = 1250.0
+jump_velocity = 250.0
 gravity = 1000.0
 terminal_velocity_y = 1250.0
+animation_player = NodePath("AnimationPlayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1610213840]
-position = Vector2(-0.5, 0)
+position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_ighom")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=209059447]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_vv1ll")
+texture_filter = 1
+texture = ExtResource("2_rhonb")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1879178963]
+zoom = Vector2(1.5, 1.5)
 script = ExtResource("3_qge4x")
+mouse_influence = 0.05
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=983315458]
+libraries/ = SubResource("AnimationLibrary_rhonb")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1414607650]
 
@@ -43,3 +112,18 @@ texture = ExtResource("2_vv1ll")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform" unique_id=2016666811]
 shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Spike" type="Area2D" parent="." unique_id=1919893457]
+position = Vector2(232, 130)
+script = ExtResource("4_vv1ll")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Spike" unique_id=2085738593]
+position = Vector2(3, -52)
+polygon = PackedVector2Array(-1, 55, 9, 77, -12, 77)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Spike" unique_id=1593768834]
+texture_filter = 1
+position = Vector2(2, 11)
+texture = ExtResource("6_rhonb")
+
+[connection signal="body_entered" from="Spike" to="Spike" method="_on_body_entered"]

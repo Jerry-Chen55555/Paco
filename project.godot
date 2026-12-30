@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Paco"
-run/main_scene="uid://daxoh2u631mu"
+run/main_scene="uid://dam8u1bqfgq28"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,14 @@ config/icon="res://icon.svg"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+Player=""
 
 [input]
 
@@ -48,3 +56,4 @@ jump={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
