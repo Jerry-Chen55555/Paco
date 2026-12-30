@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dam8u1bqfgq28"]
 
-[ext_resource type="Script" uid="uid://pwntkblytyo3" path="res://Scripts/player.gd" id="1_hh5uf"]
-[ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_hh5uf"]
-[ext_resource type="Script" uid="uid://bccdvt6e5d88m" path="res://Scenes/camera_2d.gd" id="3_6whob"]
+[ext_resource type="Script" uid="uid://pwntkblytyo3" path="res://Scripts/player.gd" id="1_p0ug0"]
+[ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_vv1ll"]
+[ext_resource type="Script" uid="uid://bccdvt6e5d88m" path="res://Scenes/camera_2d.gd" id="3_qge4x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ighom"]
 size = Vector2(63, 64)
@@ -13,7 +13,7 @@ size = Vector2(503, 46)
 [node name="Node2D" type="Node2D" unique_id=795455253]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652]
-script = ExtResource("1_hh5uf")
+script = ExtResource("1_p0ug0")
 speed = 200.0
 accel = 1000.0
 jump_velocity = 400.0
@@ -26,10 +26,10 @@ shape = SubResource("RectangleShape2D_ighom")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=209059447]
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_hh5uf")
+texture = ExtResource("2_vv1ll")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1879178963]
-script = ExtResource("3_6whob")
+script = ExtResource("3_qge4x")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1414607650]
 
@@ -39,9 +39,7 @@ position = Vector2(1.5, 179)
 [node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform" unique_id=687414757]
 position = Vector2(-0.5, 0)
 scale = Vector2(3.9452367, 0.36279127)
-texture = ExtResource("2_hh5uf")
+texture = ExtResource("2_vv1ll")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform" unique_id=2016666811]
 shape = SubResource("RectangleShape2D_esy5e")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=612538623]
