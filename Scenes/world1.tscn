@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dxhpejyq75jg4" path="res://Art/Player.png" id="2_rhonb"]
 [ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_vv1ll"]
 [ext_resource type="Script" uid="uid://bccdvt6e5d88m" path="res://Scenes/camera_2d.gd" id="3_qge4x"]
+[ext_resource type="Script" uid="uid://bo1jefypqegur" path="res://Scenes/bomb_handler.gd" id="4_qc07p"]
 [ext_resource type="PackedScene" uid="uid://dhohd688niy1f" path="res://Scenes/spike.tscn" id="5_rhonb"]
 [ext_resource type="Script" uid="uid://ctjisynmby6f1" path="res://Scenes/checkpoint.gd" id="6_fp00p"]
 
@@ -79,6 +80,7 @@ size = Vector2(30, 48)
 [node name="Node2D" type="Node2D" unique_id=795455253]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player", "player_sprite") groups=["Player"]]
+collision_mask = 3
 script = ExtResource("1_p0ug0")
 speed = 150.0
 accel = 1250.0
@@ -103,10 +105,16 @@ mouse_influence = 0.05
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=983315458]
 libraries/ = SubResource("AnimationLibrary_rhonb")
 
+[node name="BombHolder" type="Node2D" parent="Player" unique_id=1294903394]
+position = Vector2(0, -26)
+script = ExtResource("4_qc07p")
+
 [node name="Platforms" type="Node2D" parent="." unique_id=1414607650]
 
 [node name="Platform" type="StaticBody2D" parent="Platforms" unique_id=1235082186]
 position = Vector2(1.5, 179)
+collision_layer = 2
+collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform" unique_id=687414757]
 position = Vector2(-0.5, 0)
