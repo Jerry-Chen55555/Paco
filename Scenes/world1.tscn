@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dxhpejyq75jg4" path="res://Art/Player.png" id="2_rhonb"]
 [ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_vv1ll"]
 [ext_resource type="Script" uid="uid://bccdvt6e5d88m" path="res://Scenes/camera_2d.gd" id="3_qge4x"]
-[ext_resource type="Script" uid="uid://vvowlgykox02" path="res://Scenes/spike.gd" id="4_vv1ll"]
-[ext_resource type="Texture2D" uid="uid://cxn3l18mb3g1f" path="res://Art/Spike.png" id="6_rhonb"]
+[ext_resource type="PackedScene" uid="uid://dhohd688niy1f" path="res://Scenes/spike.tscn" id="5_rhonb"]
+[ext_resource type="Script" uid="uid://ctjisynmby6f1" path="res://Scenes/checkpoint.gd" id="6_fp00p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ighom"]
 size = Vector2(18, 28)
@@ -73,16 +73,19 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_esy5e"]
 size = Vector2(503, 46)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sk3a6"]
+size = Vector2(30, 48)
+
 [node name="Node2D" type="Node2D" unique_id=795455253]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player", "player_sprite") groups=["Player"]]
 script = ExtResource("1_p0ug0")
 speed = 150.0
 accel = 1250.0
-jump_velocity = 250.0
+jump_velocity = 275.0
 gravity = 1000.0
-terminal_velocity_y = 1250.0
 animation_player = NodePath("AnimationPlayer")
+player_sprite = NodePath("Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1610213840]
 position = Vector2(-1, 0)
@@ -113,17 +116,20 @@ texture = ExtResource("2_vv1ll")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform" unique_id=2016666811]
 shape = SubResource("RectangleShape2D_esy5e")
 
-[node name="Spike" type="Area2D" parent="." unique_id=1919893457]
+[node name="Spike" parent="." unique_id=1079968844 instance=ExtResource("5_rhonb")]
 position = Vector2(232, 130)
-script = ExtResource("4_vv1ll")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Spike" unique_id=2085738593]
-position = Vector2(3, -52)
-polygon = PackedVector2Array(-1, 55, 9, 77, -12, 77)
+[node name="Checkpoint" type="Area2D" parent="." unique_id=126712441]
+position = Vector2(136, 139)
+script = ExtResource("6_fp00p")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Spike" unique_id=1593768834]
-texture_filter = 1
-position = Vector2(2, 11)
-texture = ExtResource("6_rhonb")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint" unique_id=374997394]
+position = Vector2(1.0000076, -7.5)
+shape = SubResource("RectangleShape2D_sk3a6")
 
-[connection signal="body_entered" from="Spike" to="Spike" method="_on_body_entered"]
+[node name="Sprite2D" type="Sprite2D" parent="Checkpoint" unique_id=1649508611]
+position = Vector2(1.0000052, -7.5)
+scale = Vector2(0.23437507, 0.3828125)
+texture = ExtResource("2_vv1ll")
+
+[connection signal="body_entered" from="Checkpoint" to="Checkpoint" method="_on_body_entered"]

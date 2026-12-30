@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var jump_release_velocity_multiplier = 0.5
 
 @export var animation_player : AnimationPlayer
+@export var player_sprite : Sprite2D
 
 var checkpoint = Vector2(0.0, 0.0)
 
@@ -29,6 +30,19 @@ func die():
 	can_jump = true
 	frozen = false
 
+func save_checkpoint(new_position: Vector2):
+	checkpoint = new_position
+
+# visual things
+func _process(_delta: float) -> void:
+	if abs(velocity.x) < 0.05:
+		pass
+	elif velocity.x > 0:
+		player_sprite.flip_h = false
+	else:
+		player_sprite.flip_h = true
+
+# movement
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
@@ -42,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, accel * delta)
 	
-	if Input.is_action_just_pressed("jump") and can_jump:
+	if Input.is_action_just_pressed("jump") and is_on_floor() and can_jump:
 		velocity.y = -jump_velocity
 	
 	if Input.is_action_just_released("jump"):
