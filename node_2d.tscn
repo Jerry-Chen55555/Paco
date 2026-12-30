@@ -1,3 +1,186 @@
 [gd_scene format=3 uid="uid://dam8u1bqfgq28"]
 
+[ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://pwntkblytyo3" path="res://player.gd" id="2_0e48y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ighom"]
+size = Vector2(63, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esy5e"]
+size = Vector2(503, 46)
+
 [node name="Node2D" type="Node2D" unique_id=795455253]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652]
+script = ExtResource("2_0e48y")
+speed = 200.0
+accel = 1000.0
+jump_velocity = 400.0
+gravity = 1000.0
+terminal_velocity_y = 1250.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1610213840]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_ighom")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=209059447]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_wtcfe")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1879178963]
+
+[node name="Platforms" type="Node2D" parent="." unique_id=1414607650]
+
+[node name="Platform" type="StaticBody2D" parent="Platforms" unique_id=1235082186]
+position = Vector2(1.5, 179)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform" unique_id=687414757]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform" unique_id=2016666811]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform2" type="StaticBody2D" parent="Platforms" unique_id=1494903496]
+position = Vector2(545, 666)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform2" unique_id=352610685]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform2" unique_id=1416438765]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform3" type="StaticBody2D" parent="Platforms" unique_id=1594961324]
+position = Vector2(1099, 2542)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform3" unique_id=1761784618]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform3" unique_id=403384550]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform4" type="StaticBody2D" parent="Platforms" unique_id=1559608140]
+position = Vector2(1824, 2435)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform4" unique_id=1268585741]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform4" unique_id=539017474]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform5" type="StaticBody2D" parent="Platforms" unique_id=1105088589]
+position = Vector2(1833, 2314)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform5" unique_id=213080534]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform5" unique_id=607890990]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform6" type="StaticBody2D" parent="Platforms" unique_id=312664862]
+position = Vector2(1838, 2179)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform6" unique_id=1434040767]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform6" unique_id=306367837]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform7" type="StaticBody2D" parent="Platforms" unique_id=1582573627]
+position = Vector2(1829, 2058)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform7" unique_id=955947069]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform7" unique_id=357233870]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform8" type="StaticBody2D" parent="Platforms" unique_id=125075273]
+position = Vector2(1838, 1915)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform8" unique_id=1086211987]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform8" unique_id=1209008028]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform9" type="StaticBody2D" parent="Platforms" unique_id=850082634]
+position = Vector2(1838, 1722)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform9" unique_id=898452644]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform9" unique_id=1186192367]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform10" type="StaticBody2D" parent="Platforms" unique_id=1470250148]
+position = Vector2(1820, 1588)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform10" unique_id=1866666913]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform10" unique_id=764694970]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform11" type="StaticBody2D" parent="Platforms" unique_id=257676863]
+position = Vector2(1838, 1342)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform11" unique_id=1852952219]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform11" unique_id=794939776]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform12" type="StaticBody2D" parent="Platforms" unique_id=1303580252]
+position = Vector2(1838, 1244)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform12" unique_id=760316534]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform12" unique_id=1334709758]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform13" type="StaticBody2D" parent="Platforms" unique_id=1197475363]
+position = Vector2(1838, 948)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform13" unique_id=662172261]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform13" unique_id=1107034094]
+shape = SubResource("RectangleShape2D_esy5e")
+
+[node name="Platform14" type="StaticBody2D" parent="Platforms" unique_id=2053657415]
+position = Vector2(1842, 1096)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform14" unique_id=1809329865]
+position = Vector2(-0.5, 0)
+scale = Vector2(3.9452367, 0.36279127)
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform14" unique_id=323298808]
+shape = SubResource("RectangleShape2D_esy5e")
