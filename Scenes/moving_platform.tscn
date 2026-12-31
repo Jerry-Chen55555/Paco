@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dax61r45ehr6o"]
+
+[ext_resource type="Script" uid="uid://dafj5ksqxuhu2" path="res://Scripts/moving_platform.gd" id="1_anqd2"]
+[ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_tdwu5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlmwo"]
+size = Vector2(62, 12)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=850260059 node_paths=PackedStringArray("destination_node")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_anqd2")
+destination_node = NodePath("Destination")
+duration = 2.0
+time_between = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=12260057]
+shape = SubResource("RectangleShape2D_nlmwo")
+
+[node name="Destination" type="Node2D" parent="." unique_id=471361587]
+position = Vector2(229, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=939761945]
+scale = Vector2(0.5, 0.1)
+texture = ExtResource("2_tdwu5")

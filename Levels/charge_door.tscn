@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://brpqk83qtggnp"]
+
+[ext_resource type="Script" uid="uid://dp2ihjjk6suyb" path="res://Scripts/charge_door.gd" id="1_t0lwl"]
+[ext_resource type="Texture2D" uid="uid://bt6leetgc3jdc" path="res://Art/Charge Door.png" id="2_t0lwl"]
+[ext_resource type="FontFile" uid="uid://b3lr7qawqwuq0" path="res://alagard.ttf" id="3_qc6tp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ckk73"]
+size = Vector2(28, 20.605244)
+
+[node name="ChargeDoor" type="StaticBody2D" unique_id=1253062699 node_paths=PackedStringArray("text_label") groups=["ChargeDoor"]]
+collision_layer = 4
+script = ExtResource("1_t0lwl")
+text_label = NodePath("RichTextLabel")
+charge = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1911579406]
+position = Vector2(0, -2.026558e-06)
+scale = Vector2(1, 3.1060054)
+shape = SubResource("RectangleShape2D_ckk73")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1815358]
+texture_filter = 1
+position = Vector2(18, 0)
+texture = ExtResource("2_t0lwl")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=917672416]
+z_index = 1
+offset_left = -3.0
+offset_top = -6.0
+offset_right = 4.0
+offset_bottom = 12.0
+theme_override_fonts/normal_font = ExtResource("3_qc6tp")
+text = "5"
