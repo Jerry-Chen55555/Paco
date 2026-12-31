@@ -7,8 +7,8 @@
 script = ExtResource("1_1hotg")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=17312501]
-position = Vector2(3, -52)
-polygon = PackedVector2Array(-1, 55, 9, 77, -12, 77)
+position = Vector2(5, -51)
+polygon = PackedVector2Array(-3, 55, 6, 77, -12, 77)
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1621770059]
 texture_filter = 1

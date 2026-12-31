@@ -201,13 +201,14 @@ position = Vector2(2.5, -3.5)
 shape = SubResource("RectangleShape2D_sk3a6")
 
 [node name="Unclaimed" type="Sprite2D" parent="." unique_id=564261122]
-visible = false
 texture_filter = 1
 position = Vector2(1.0000052, -1)
 texture = ExtResource("2_i1pff")
 
 [node name="Claimed" type="Sprite2D" parent="." unique_id=741749507]
+visible = false
 texture_filter = 1
+position = Vector2(1.0000052, -1)
 texture = ExtResource("3_opoc8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=407816796]
