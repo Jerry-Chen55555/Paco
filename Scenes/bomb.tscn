@@ -68,7 +68,7 @@ animations = [{
 
 [node name="Bomb" type="Area2D" unique_id=2081141921]
 collision_layer = 0
-collision_mask = 6
+collision_mask = 14
 script = ExtResource("1_kdyat")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=79399046]
@@ -86,4 +86,5 @@ sprite_frames = SubResource("SpriteFrames_60xmw")
 frame_progress = 0.5268161
 script = ExtResource("3_2fiif")
 
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

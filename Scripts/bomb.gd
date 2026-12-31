@@ -32,3 +32,11 @@ func create_explosion():
 	explosion.global_position = global_position
 	explosion.create_with_charge(current_charge, get_node("Sprite2D").scale)
 	get_tree().current_scene.add_child.call_deferred(explosion)
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if not released:
+		return
+	
+	create_explosion()
+	call_deferred("queue_free")

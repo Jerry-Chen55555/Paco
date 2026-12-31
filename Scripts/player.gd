@@ -62,9 +62,6 @@ func _process(_delta: float) -> void:
 
 # movement
 func _physics_process(delta: float) -> void:
-	if is_on_floor():
-		in_bomb_jump = true
-	
 	if not is_on_floor():
 		velocity.y += gravity * delta
 		if velocity.y > terminal_velocity_y:
@@ -90,3 +87,6 @@ func _physics_process(delta: float) -> void:
 	
 	if not frozen:
 		move_and_slide()
+	
+	if is_on_floor():
+		in_bomb_jump = false
