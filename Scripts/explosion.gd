@@ -36,7 +36,6 @@ func _on_body_entered(body: Node2D) -> void:
 			final_boost_velocity += Vector2(-1,0) * boost_velocity * horizontal_velocity_multiplier
 		
 		body.boost(final_boost_velocity)
-		
 
 func delete():
 	call_deferred("queue_free")

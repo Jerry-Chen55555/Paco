@@ -15,9 +15,14 @@ func _physics_process(delta: float) -> void:
 	position += velocity * delta
 
 
-func _on_body_entered(_body: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
 	if not released:
 		return
+	
+	if body.is_in_group("ChargeDoor"):
+		if (current_charge >= body.charge):
+			body.break_door()
+			return
 	
 	create_explosion()
 	call_deferred("queue_free")
