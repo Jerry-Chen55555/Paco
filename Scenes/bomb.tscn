@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3i1a407gahi4" path="res://Scripts/bomb.gd" id="1_kdyat"]
 [ext_resource type="Texture2D" uid="uid://duuu1s0bp8uph" path="res://Art/Bomb.png" id="2_kdyat"]
-[ext_resource type="Script" uid="uid://cutjtkldsd7fr" path="res://Scenes/sprite_2d.gd" id="3_2fiif"]
+[ext_resource type="Script" uid="uid://cutjtkldsd7fr" path="res://Scripts/default_animate.gd" id="3_2fiif"]
 [ext_resource type="Texture2D" uid="uid://bwqk7w0nmfim" path="res://Art/Bomb with electricty.png" id="4_60xmw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ighom"]

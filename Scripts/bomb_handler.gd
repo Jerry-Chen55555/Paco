@@ -6,8 +6,11 @@ const bomb_preload = preload("res://Scenes/bomb.tscn")
 @export var bomb_speed = 500.0
 
 var current_charge = 0
-var max_charge = 5
+var max_charge = 1
 var bomb : Area2D
+
+func increase_max_charge():
+	max_charge += 1
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("charge"):

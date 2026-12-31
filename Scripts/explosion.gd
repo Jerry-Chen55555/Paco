@@ -3,10 +3,13 @@ extends Area2D
 @export var boost_velocity_per_charge = 100.0
 @export var base_boost_velocity = 200.0
 @export var scale_per_charge = 0.2
+@export var horizontal_velocity_multiplier = 0.5
 @export var animation_player : AnimationPlayer
 
 var current_charge = 0
 var boost_velocity = 0
+
+var already_hit = []
 
 func create_with_charge(charge, scale_based_on_charge):
 	current_charge = charge
@@ -21,9 +24,13 @@ func create_with_charge(charge, scale_based_on_charge):
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"):
+	if body.is_in_group("Player") and not already_hit.has(body):
+		already_hit.push_back(body)
 		var direction = (body.global_position - global_position).normalized()
-		body.boost(direction * boost_velocity)
+		var final_boost_velocity = direction * boost_velocity
+		# extra horizontal component
+		
+		body.boost(final_boost_velocity)
 
 func delete():
 	call_deferred("queue_free")

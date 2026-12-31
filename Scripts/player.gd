@@ -9,12 +9,16 @@ extends CharacterBody2D
 
 @export var animation_player : AnimationPlayer
 @export var player_sprite : Sprite2D
+@export var bomb_holder : Node2D
 
 var checkpoint = Vector2(0.0, 0.0)
 
 var can_move = true
 var can_jump = true
 var frozen = false
+
+func increase_max_charge():
+	bomb_holder.increase_max_charge()
 
 func boost(boost_velocity):
 	velocity = boost_velocity
