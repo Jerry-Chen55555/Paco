@@ -39,7 +39,7 @@ func boost(boost_velocity):
 	
 	if Input.is_action_pressed("jump"):
 		boost_velocity.y += -jump_velocity * 0.25
-	var x_add = Vector2(1,0) * velocity.x * 0.75
+	var x_add = Vector2(1,0) * velocity.x * 0.25
 	velocity = boost_velocity + x_add
 
 func die():
