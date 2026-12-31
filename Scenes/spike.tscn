@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cxn3l18mb3g1f" path="res://Art/Spike.png" id="2_2mnih"]
 
 [node name="Spike" type="Area2D" unique_id=1079968844]
+collision_layer = 8
 script = ExtResource("1_1hotg")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=17312501]

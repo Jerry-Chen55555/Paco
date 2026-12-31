@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var terminal_velocity_y = 1000.0
 @export var jump_release_velocity_multiplier = 0.5
 @export var bomb_jump_drag_multiplier = 0.5
+@export var coyote_time = 0.15
 
 @export var animation_player : AnimationPlayer
 @export var player_sprite : Sprite2D
@@ -21,6 +22,8 @@ var can_jump = true
 var frozen = false
 
 var in_bomb_jump = false
+
+var next_coyote_time
 
 func increase_max_charge():
 	bomb_holder.increase_max_charge()
@@ -78,10 +81,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, accel * delta)
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor() and can_jump:
+	if Input.is_action_just_pressed("jump") and (is_on_floor() or Time.get_unix_time_from_system() < next_coyote_time) and can_jump:
 		velocity.y = -jump_velocity
 	
-	if Input.is_action_just_released("jump"):
+	if Input.is_action_just_released("jump") and velocity.y < 0:
 		# make jumps with adjustable height
 		velocity.y *= jump_release_velocity_multiplier
 	
@@ -89,4 +92,5 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 	
 	if is_on_floor():
+		next_coyote_time = Time.get_unix_time_from_system() + coyote_time
 		in_bomb_jump = false

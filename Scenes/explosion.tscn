@@ -60,7 +60,7 @@ _data = {
 [node name="Explosion" type="Area2D" unique_id=168249455 node_paths=PackedStringArray("animation_player")]
 collision_layer = 0
 script = ExtResource("1_a801j")
-horizontal_velocity_multiplier = 0.0
+horizontal_velocity_multiplier = -0.15
 animation_player = NodePath("AnimationPlayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=970308333]

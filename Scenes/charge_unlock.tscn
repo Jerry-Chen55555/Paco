@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hyd4mk888q0e"]
 
 [ext_resource type="Script" uid="uid://fvgo1hr60th3" path="res://Scripts/charge_unlock.gd" id="1_w0tqx"]
-[ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_lw8mf"]
+[ext_resource type="Texture2D" uid="uid://4fc7avu0o7r7" path="res://Art/Upgrade Crystal.png" id="2_w0tqx"]
 [ext_resource type="FontFile" uid="uid://b3lr7qawqwuq0" path="res://alagard.ttf" id="3_e7ekf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_60xmw"]
@@ -129,10 +129,8 @@ process_mode = 3
 libraries/ = SubResource("AnimationLibrary_gbsbv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=450221848]
-
-[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=23598489]
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("2_lw8mf")
+texture_filter = 1
+texture = ExtResource("2_w0tqx")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1202026621]
 visible = false
