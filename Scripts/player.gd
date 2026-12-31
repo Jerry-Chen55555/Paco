@@ -6,10 +6,12 @@ extends CharacterBody2D
 @export var gravity = 10.0
 @export var terminal_velocity_y = 1000.0
 @export var jump_release_velocity_multiplier = 0.5
+@export var bomb_jump_drag_multiplier = 0.5
 
 @export var animation_player : AnimationPlayer
 @export var player_sprite : Sprite2D
 @export var bomb_holder : Node2D
+
 
 var checkpoint = Vector2(0.0, 0.0)
 
@@ -24,7 +26,9 @@ func increase_max_charge():
 
 func boost(boost_velocity):
 	in_bomb_jump = true
-	velocity = boost_velocity
+	
+	var direction = Input.get_axis("move_left", "move_right")
+	velocity = boost_velocity + Vector2(1,0)*direction * speed
 
 func die():
 	can_move = false
@@ -65,12 +69,13 @@ func _physics_process(delta: float) -> void:
 	var direction = Input.get_axis("move_left", "move_right")
 	
 	if direction != 0 and can_move:
-		velocity.x = move_toward(velocity.x, direction * speed, accel * delta)
+		if not in_bomb_jump or sign(velocity.x) != sign(direction) or abs(velocity.x) < abs(direction * speed):
+			velocity.x = move_toward(velocity.x, direction * speed, accel * delta)
 	else:
-		if is_on_floor():
-			velocity.x = move_toward(velocity.x, 0, accel * delta)
-		else:
+		if in_bomb_jump:
 			velocity.x = move_toward(velocity.x, 0, accel * 0.25 * delta)
+		else:
+			velocity.x = move_toward(velocity.x, 0, accel * delta)
 	
 	if Input.is_action_just_pressed("jump") and is_on_floor() and can_jump:
 		velocity.y = -jump_velocity
