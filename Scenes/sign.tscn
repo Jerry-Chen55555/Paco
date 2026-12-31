@@ -21,11 +21,10 @@ position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_2lw8j")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=71032998]
-visible = false
 z_index = 1
-offset_left = -71.0
+offset_left = -54.0
 offset_top = -51.0
-offset_right = 74.0
+offset_right = 57.0
 offset_bottom = -13.0
 theme_override_fonts/normal_font = ExtResource("3_v8ien")
 theme_override_font_sizes/normal_font_size = 12
