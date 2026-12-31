@@ -316,6 +316,7 @@ accel = 1250.0
 jump_velocity = 325.0
 gravity = 1000.0
 bomb_jump_no_friction_time = 0.1
+bomb_jump_freeze_duration = 0.05
 animation_player = NodePath("AnimationPlayer")
 player_sprite = NodePath("Sprite2D")
 bomb_holder = NodePath("BombHolder")
@@ -436,6 +437,9 @@ position = Vector2(-11, 933)
 
 [node name="Spike43" parent="Spikes" unique_id=1712368305 instance=ExtResource("6_ybm0b")]
 position = Vector2(-71, 933)
+
+[node name="Spike44" parent="Spikes" unique_id=2751745 instance=ExtResource("6_ybm0b")]
+position = Vector2(-91, 933)
 
 [node name="Spike49" parent="Spikes" unique_id=1623782248 instance=ExtResource("6_ybm0b")]
 position = Vector2(-30, 890)
@@ -626,6 +630,10 @@ horizontal_alignment = 1
 [node name="Sign" parent="." unique_id=1147027082 instance=ExtResource("14_2lp5j")]
 position = Vector2(2599, -478)
 text = "CAUTION: Road ends here"
+
+[node name="Sign3" parent="." unique_id=1598366924 instance=ExtResource("14_2lp5j")]
+position = Vector2(47, 898)
+text = "Hold direction key"
 
 [node name="Sign2" parent="." unique_id=905487606 instance=ExtResource("14_2lp5j")]
 position = Vector2(-92.99999, 27)

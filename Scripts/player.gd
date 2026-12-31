@@ -9,6 +9,7 @@ extends CharacterBody2D
 @export var bomb_jump_drag_multiplier = 0.5
 @export var coyote_time = 0.15
 @export var bomb_jump_no_friction_time = 0.15
+@export var bomb_jump_freeze_duration = 0.15
 
 @export var animation_player : AnimationPlayer
 @export var player_sprite : Sprite2D
@@ -34,6 +35,10 @@ func increase_max_charge():
 	bomb_holder.increase_max_charge()
 
 func boost(boost_velocity):
+	get_tree().paused = true
+	await get_tree().create_timer(bomb_jump_freeze_duration).timeout
+	get_tree().paused = false
+	
 	in_bomb_jump = true
 	next_bomb_jump_no_friction_time = engine_time() + bomb_jump_no_friction_time
 	
