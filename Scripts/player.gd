@@ -16,6 +16,9 @@ var can_move = true
 var can_jump = true
 var frozen = false
 
+func boost(boost_velocity):
+	velocity = boost_velocity
+
 func die():
 	can_move = false
 	can_jump = false

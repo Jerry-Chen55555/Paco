@@ -9,10 +9,10 @@ var current_charge = 0
 var max_charge = 5
 var bomb : Area2D
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("charge"):
 		charge()
-	if Input.is_action_just_pressed("release"):
+	if Input.is_action_just_pressed("release") and current_charge != 0:
 		release()
 	
 
@@ -22,12 +22,12 @@ func charge():
 		self.add_child(bomb)
 		current_charge += 1
 	elif current_charge < max_charge:
-		bomb.scale += Vector2(1, 1) * scale_per_charge 
+		bomb.get_node("Sprite2D").scale += Vector2(1, 1) * scale_per_charge 
 		current_charge += 1
 
 func release():
 	var direction = (get_global_mouse_position() - global_position).normalized()
-	bomb.release(direction * bomb_speed)
+	bomb.release(direction * bomb_speed, current_charge)
 	bomb = null
 	
 	current_charge = 0

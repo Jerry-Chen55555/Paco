@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://pwntkblytyo3" path="res://Scripts/player.gd" id="1_p0ug0"]
 [ext_resource type="Texture2D" uid="uid://dxhpejyq75jg4" path="res://Art/Player.png" id="2_rhonb"]
 [ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="2_vv1ll"]
-[ext_resource type="Script" uid="uid://bccdvt6e5d88m" path="res://Scenes/camera_2d.gd" id="3_qge4x"]
-[ext_resource type="Script" uid="uid://bo1jefypqegur" path="res://Scenes/bomb_handler.gd" id="4_qc07p"]
+[ext_resource type="Script" uid="uid://bccdvt6e5d88m" path="res://Scripts/camera_2d.gd" id="3_qge4x"]
+[ext_resource type="Script" uid="uid://bo1jefypqegur" path="res://Scripts/bomb_handler.gd" id="4_qc07p"]
 [ext_resource type="PackedScene" uid="uid://dhohd688niy1f" path="res://Scenes/spike.tscn" id="5_rhonb"]
-[ext_resource type="Script" uid="uid://ctjisynmby6f1" path="res://Scenes/checkpoint.gd" id="6_fp00p"]
+[ext_resource type="Script" uid="uid://ctjisynmby6f1" path="res://Scripts/checkpoint.gd" id="6_fp00p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ighom"]
 size = Vector2(18, 28)

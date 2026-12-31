@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://daxoh2u631mu"]
 
 [ext_resource type="FontFile" uid="uid://b3lr7qawqwuq0" path="res://alagard.ttf" id="1_28flt"]
-[ext_resource type="Script" uid="uid://cxsc1o1ooitpi" path="res://Scenes/start_button.gd" id="2_48xlc"]
+[ext_resource type="Script" uid="uid://cxsc1o1ooitpi" path="res://Scripts/start_button.gd" id="2_48xlc"]
 
 [node name="MainMenu" type="Node2D" unique_id=1797759086]
 
