@@ -12,8 +12,9 @@ extends CharacterBody2D
 @export var player_sprite : Sprite2D
 @export var bomb_holder : Node2D
 
+@export var initial_checkpoint : Area2D
 
-var checkpoint = Vector2(0.0, 0.0)
+@onready var checkpoint = initial_checkpoint
 
 var can_move = true
 var can_jump = true
@@ -39,13 +40,16 @@ func die():
 	await animation_player.animation_finished
 	
 	animation_player.play("RESET")
-	global_position = checkpoint
+	global_position = checkpoint.global_position
 	can_move = true
 	can_jump = true
 	frozen = false
 
-func save_checkpoint(new_position: Vector2):
-	checkpoint = new_position
+func save_checkpoint(new_checkpoint):
+	if new_checkpoint == checkpoint:
+		return
+	checkpoint.unclaim()
+	checkpoint = new_checkpoint
 
 # visual things
 func _process(_delta: float) -> void:
