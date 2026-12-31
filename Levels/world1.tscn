@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cjynvagsr7wv8" path="res://Art/Tileset.png" id="10_lewvp"]
 [ext_resource type="PackedScene" uid="uid://hyd4mk888q0e" path="res://Scenes/charge_unlock.tscn" id="11_o180a"]
 [ext_resource type="PackedScene" uid="uid://brpqk83qtggnp" path="res://Levels/charge_door.tscn" id="12_f6mdd"]
+[ext_resource type="FontFile" uid="uid://b3lr7qawqwuq0" path="res://alagard.ttf" id="13_j1w17"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mg87v"]
 texture = ExtResource("10_lewvp")
@@ -26,6 +27,7 @@ texture = ExtResource("10_lewvp")
 4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:6/size_in_atlas = Vector2i(2, 2)
 2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -16, -16, -16, 16, 16, 16)
 2:2/size_in_atlas = Vector2i(2, 1)
 2:2/0 = 0
 2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -8.236607, 16, -8.061359, 16, 7.886112, -16, 8.236607)
@@ -491,8 +493,32 @@ position = Vector2(1123, -472)
 [node name="ChargeUnlock" parent="." unique_id=957935643 instance=ExtResource("11_o180a")]
 position = Vector2(2257, 55)
 
+[node name="ChargeUnlock2" parent="." unique_id=104863268 instance=ExtResource("11_o180a")]
+position = Vector2(-257, 561)
+
 [node name="ChargeDoor" parent="." unique_id=1253062699 instance=ExtResource("12_f6mdd")]
 position = Vector2(1041, -482)
 charge = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=710811793]
+z_index = 1
+offset_left = 1299.0
+offset_top = -513.0
+offset_right = 1549.0
+offset_bottom = -469.0
+theme_override_fonts/normal_font = ExtResource("13_j1w17")
+text = "Good job.
+You beat the demo 😄🎉"
+horizontal_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1953899090]
+z_index = 1
+offset_left = 2463.0
+offset_top = -517.0
+offset_right = 2713.0
+offset_bottom = -473.0
+theme_override_fonts/normal_font = ExtResource("13_j1w17")
+text = "CAUTION: Road ends here"
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="Checkpoint0" to="Checkpoint0" method="_on_body_entered"]
