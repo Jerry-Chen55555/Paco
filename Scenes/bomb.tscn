@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bwqk7w0nmfim" path="res://Art/Bomb with electricty.png" id="4_60xmw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ighom"]
-radius = 14.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4okmj"]
 atlas = ExtResource("2_kdyat")

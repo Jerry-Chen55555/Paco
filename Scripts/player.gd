@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var jump_release_velocity_multiplier = 0.5
 @export var bomb_jump_drag_multiplier = 0.5
 @export var coyote_time = 0.15
+@export var bomb_jump_no_friction_time = 0.15
 
 @export var animation_player : AnimationPlayer
 @export var player_sprite : Sprite2D
@@ -23,16 +24,19 @@ var frozen = false
 
 var in_bomb_jump = false
 
-var next_coyote_time
+var next_coyote_time = 0
+var next_bomb_jump_no_friction_time = 0
+
+func engine_time():
+	return Time.get_ticks_msec() / 1000.0
 
 func increase_max_charge():
 	bomb_holder.increase_max_charge()
 
 func boost(boost_velocity):
 	in_bomb_jump = true
+	next_bomb_jump_no_friction_time = engine_time() + bomb_jump_no_friction_time
 	
-
-
 	if Input.is_action_pressed("jump"):
 		boost_velocity.y += -jump_velocity * 0.25
 	var x_add = Vector2(1,0) * velocity.x * 0.75
@@ -80,12 +84,12 @@ func _physics_process(delta: float) -> void:
 		if not in_bomb_jump or sign(velocity.x) != sign(direction) or abs(velocity.x) < abs(direction * speed):
 			velocity.x = move_toward(velocity.x, direction * speed, accel * delta)
 	else:
-		if in_bomb_jump:
+		if in_bomb_jump or engine_time() < next_bomb_jump_no_friction_time:
 			velocity.x = move_toward(velocity.x, 0, accel * 0.25 * delta)
 		else:
 			velocity.x = move_toward(velocity.x, 0, accel * delta)
 	
-	if Input.is_action_just_pressed("jump") and (is_on_floor() or (Time.get_unix_time_from_system() < next_coyote_time and not in_bomb_jump)) and can_jump:
+	if Input.is_action_just_pressed("jump") and (is_on_floor() or (engine_time() < next_coyote_time and not in_bomb_jump)) and can_jump:
 		velocity.y = -jump_velocity
 	
 	if Input.is_action_just_released("jump") and velocity.y < 0:
@@ -96,5 +100,5 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 	
 	if is_on_floor():
-		next_coyote_time = Time.get_unix_time_from_system() + coyote_time
+		next_coyote_time = engine_time() + coyote_time
 		in_bomb_jump = false

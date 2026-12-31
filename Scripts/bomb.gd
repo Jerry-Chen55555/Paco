@@ -10,6 +10,17 @@ func release(release_velocity : Vector2, charge):
 	velocity = release_velocity
 	self.current_charge = charge
 	released = true
+	
+	var overlapping_bodies = get_overlapping_bodies()
+	for body in overlapping_bodies:
+		if body.is_in_group("ChargeDoor"):
+			if (current_charge >= body.charge):
+				body.break_door()
+				return
+		
+		create_explosion()
+		call_deferred("queue_free")
+		return
 
 func _physics_process(delta: float) -> void:
 	position += velocity * delta

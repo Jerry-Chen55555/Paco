@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://4mfeedx72dbf"]
+
+[ext_resource type="Script" uid="uid://cvv81lj337mi" path="res://Scripts/sign.gd" id="1_hqvqy"]
+[ext_resource type="Texture2D" uid="uid://csygnm2t8wqjj" path="res://Art/Sign.png" id="2_6c32n"]
+[ext_resource type="FontFile" uid="uid://b3lr7qawqwuq0" path="res://alagard.ttf" id="3_v8ien"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lw8j"]
+size = Vector2(36, 38)
+
+[node name="Sign" type="Area2D" unique_id=1147027082 node_paths=PackedStringArray("text_label")]
+script = ExtResource("1_hqvqy")
+text_label = NodePath("RichTextLabel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=756892568]
+texture_filter = 1
+position = Vector2(0, 9)
+texture = ExtResource("2_6c32n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1623566419]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_2lw8j")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=71032998]
+visible = false
+z_index = 1
+offset_left = -71.0
+offset_top = -51.0
+offset_right = 74.0
+offset_bottom = -13.0
+theme_override_fonts/normal_font = ExtResource("3_v8ien")
+theme_override_font_sizes/normal_font_size = 12
+text = "Placeholder"
+horizontal_alignment = 1
+vertical_alignment = 2

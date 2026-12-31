@@ -11,10 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://blasmou0q0tj7" path="res://Art/Checkpoint flag unclaimed.png" id="9_rmmbm"]
 [ext_resource type="Texture2D" uid="uid://gnq34o2up6r3" path="res://Art/Checkpoint flag claimed.png" id="10_wxnvn"]
 [ext_resource type="PackedScene" uid="uid://hyd4mk888q0e" path="res://Scenes/charge_unlock.tscn" id="11_6qdpa"]
-[ext_resource type="PackedScene" uid="uid://brpqk83qtggnp" path="res://Levels/charge_door.tscn" id="12_l8ucr"]
+[ext_resource type="PackedScene" uid="uid://brpqk83qtggnp" path="res://Scenes/charge_door.tscn" id="12_l8ucr"]
 [ext_resource type="PackedScene" uid="uid://dax61r45ehr6o" path="res://Scenes/moving_platform.tscn" id="13_4lawm"]
-[ext_resource type="FontFile" uid="uid://b3lr7qawqwuq0" path="res://alagard.ttf" id="13_b6rho"]
-[ext_resource type="Script" uid="uid://cvv81lj337mi" path="res://Levels/sign.gd" id="14_s52ct"]
+[ext_resource type="PackedScene" uid="uid://4mfeedx72dbf" path="res://Scenes/sign.tscn" id="14_4lawm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ighom"]
 size = Vector2(18, 28)
@@ -269,9 +268,6 @@ scale_min = 4.0
 scale_max = 4.0
 color_initial_ramp = SubResource("GradientTexture1D_sk3a6")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lw8j"]
-size = Vector2(41, 25)
-
 [node name="Node2D" type="Node2D" unique_id=795455253]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player", "player_sprite", "bomb_holder", "initial_checkpoint") groups=["Player"]]
@@ -370,31 +366,7 @@ position = Vector2(2, 119)
 [node name="MovingPlatform" parent="." unique_id=850260059 instance=ExtResource("13_4lawm")]
 position = Vector2(333, 124)
 
-[node name="Sign" type="Area2D" parent="." unique_id=569494255 node_paths=PackedStringArray("text_label")]
+[node name="Sign" parent="." unique_id=1147027082 instance=ExtResource("14_4lawm")]
 position = Vector2(-81, 127)
-script = ExtResource("14_s52ct")
-text_label = NodePath("RichTextLabel")
-
-[node name="Sprite2D" type="Sprite2D" parent="Sign" unique_id=976094177]
-
-[node name="Sprite2D" type="Sprite2D" parent="Sign/Sprite2D" unique_id=263075152]
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("5_w58bs")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sign" unique_id=170379845]
-position = Vector2(0, 1)
-shape = SubResource("RectangleShape2D_2lw8j")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Sign" unique_id=1243953363]
-z_index = 1
-offset_left = -71.0
-offset_top = -51.0
-offset_right = 74.0
-offset_bottom = -13.0
-theme_override_fonts/normal_font = ExtResource("13_b6rho")
-theme_override_font_sizes/normal_font_size = 12
-text = "Placeholder"
-horizontal_alignment = 1
-vertical_alignment = 2
 
 [connection signal="body_entered" from="Checkpoint0" to="Checkpoint0" method="_on_body_entered"]
