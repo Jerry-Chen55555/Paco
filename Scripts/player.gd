@@ -31,8 +31,12 @@ func increase_max_charge():
 func boost(boost_velocity):
 	in_bomb_jump = true
 	
-	var direction = Input.get_axis("move_left", "move_right")
-	velocity = boost_velocity + Vector2(1,0)*direction * speed
+
+
+	if Input.is_action_pressed("jump"):
+		boost_velocity.y += -jump_velocity * 0.25
+	var x_add = Vector2(1,0) * velocity.x * 0.75
+	velocity = boost_velocity + x_add
 
 func die():
 	can_move = false
@@ -81,7 +85,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, accel * delta)
 	
-	if Input.is_action_just_pressed("jump") and (is_on_floor() or Time.get_unix_time_from_system() < next_coyote_time) and can_jump:
+	if Input.is_action_just_pressed("jump") and (is_on_floor() or (Time.get_unix_time_from_system() < next_coyote_time and not in_bomb_jump)) and can_jump:
 		velocity.y = -jump_velocity
 	
 	if Input.is_action_just_released("jump") and velocity.y < 0:
