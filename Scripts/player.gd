@@ -17,10 +17,13 @@ var can_move = true
 var can_jump = true
 var frozen = false
 
+var in_bomb_jump = false
+
 func increase_max_charge():
 	bomb_holder.increase_max_charge()
 
 func boost(boost_velocity):
+	in_bomb_jump = true
 	velocity = boost_velocity
 
 func die():
@@ -51,6 +54,9 @@ func _process(_delta: float) -> void:
 
 # movement
 func _physics_process(delta: float) -> void:
+	if is_on_floor():
+		in_bomb_jump = true
+	
 	if not is_on_floor():
 		velocity.y += gravity * delta
 		if velocity.y > terminal_velocity_y:
@@ -61,7 +67,10 @@ func _physics_process(delta: float) -> void:
 	if direction != 0 and can_move:
 		velocity.x = move_toward(velocity.x, direction * speed, accel * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, accel * delta)
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0, accel * delta)
+		else:
+			velocity.x = move_toward(velocity.x, 0, accel * 0.25 * delta)
 	
 	if Input.is_action_just_pressed("jump") and is_on_floor() and can_jump:
 		velocity.y = -jump_velocity

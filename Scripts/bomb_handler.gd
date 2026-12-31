@@ -2,11 +2,11 @@ extends Node2D
 
 const bomb_preload = preload("res://Scenes/bomb.tscn")
 
-@export var scale_per_charge = 0.2
+@export var scale_per_charge = 0.25
 @export var bomb_speed = 500.0
 
 var current_charge = 0
-var max_charge = 1
+var max_charge = 5
 var bomb : Area2D
 
 func increase_max_charge():
