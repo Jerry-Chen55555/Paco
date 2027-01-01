@@ -68,3 +68,4 @@ release={
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.079084, 0.09031228, 0.1596286, 1)

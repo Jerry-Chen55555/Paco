@@ -10,6 +10,7 @@ extends CharacterBody2D
 @export var coyote_time = 0.15
 @export var bomb_jump_no_friction_time = 0.15
 @export var bomb_jump_freeze_duration = 0.15
+@export var death_plane_y = 7500
 
 @export var animation_player : AnimationPlayer
 @export var player_sprite : Sprite2D
@@ -107,3 +108,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		next_coyote_time = engine_time() + coyote_time
 		in_bomb_jump = false
+	
+	# death plane
+	if global_position.y > death_plane_y:
+		die()
