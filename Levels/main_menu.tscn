@@ -33,6 +33,7 @@ text = "Start"
 script = ExtResource("2_48xlc")
 
 [node name="Button2" type="Button" parent="CanvasLayer" unique_id=901569252]
+visible = false
 offset_left = 471.0
 offset_top = 276.0
 offset_right = 687.0
@@ -42,6 +43,7 @@ theme_override_font_sizes/font_size = 40
 text = "Settings"
 
 [node name="Button3" type="Button" parent="CanvasLayer" unique_id=269675595]
+visible = false
 offset_left = 471.0
 offset_top = 356.0
 offset_right = 687.0

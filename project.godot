@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Paco"
-run/main_scene="uid://ckvplnae48bdb"
+run/main_scene="uid://daxoh2u631mu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

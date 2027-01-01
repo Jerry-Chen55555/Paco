@@ -20,6 +20,9 @@ extends CharacterBody2D
 
 @onready var checkpoint = initial_checkpoint
 
+func _ready() -> void:
+	print(get_viewport().get_visible_rect().size)
+
 var can_move = true
 var can_jump = true
 var frozen = false

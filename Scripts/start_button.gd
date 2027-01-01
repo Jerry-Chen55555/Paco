@@ -2,4 +2,4 @@ extends Button
 
 
 func _on_button_up() -> void:
-	get_tree().change_scene_to_file("res://Scenes/world1.tscn")
+	get_tree().change_scene_to_file("res://Levels/world1.tscn")
