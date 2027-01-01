@@ -308,7 +308,7 @@ tile_map_data = PackedByteArray("AAD5/wUAAAAEAAQAAAD6/wUAAAAEAAQAAAD7/wUAAAAEAAQ
 tile_set = SubResource("TileSet_esy5e")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player", "player_sprite", "bomb_holder", "initial_checkpoint") groups=["Player"]]
-position = Vector2(-191, 143)
+position = Vector2(3263, 71)
 collision_mask = 7
 script = ExtResource("1_2lp5j")
 speed = 150.0
@@ -343,7 +343,7 @@ libraries/ = SubResource("AnimationLibrary_rhonb")
 [node name="BombHolder" type="Node2D" parent="Player" unique_id=1294903394]
 position = Vector2(0, -26)
 script = ExtResource("4_wvkut")
-max_charge = 0
+max_charge = 2
 
 [node name="Checkpoint0" type="Area2D" parent="." unique_id=1827735850 node_paths=PackedStringArray("animation_player")]
 visible = false
@@ -646,5 +646,20 @@ position = Vector2(2280, 370)
 
 [node name="ChargeUnlock20" parent="Random" unique_id=458458682 instance=ExtResource("11_o180a")]
 position = Vector2(2348, 375)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1396784627]
+anchors_preset = -1
+offset_left = -209.0
+offset_top = 19.0
+offset_right = 133.0
+offset_bottom = 162.0
+theme_override_colors/font_outline_color = Color(0.08783988, 0.10514485, 0.24771693, 1)
+theme_override_constants/outline_size = 50
+theme_override_fonts/normal_font = ExtResource("13_j1w17")
+theme_override_font_sizes/normal_font_size = 64
+text = "Paco
+"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="Checkpoint0" to="Checkpoint0" method="_on_body_entered"]
