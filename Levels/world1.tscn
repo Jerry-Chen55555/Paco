@@ -308,7 +308,7 @@ tile_map_data = PackedByteArray("AAD5/wUAAAAEAAQAAAD6/wUAAAAEAAQAAAD7/wUAAAAEAAQ
 tile_set = SubResource("TileSet_esy5e")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player", "player_sprite", "bomb_holder", "initial_checkpoint") groups=["Player"]]
-position = Vector2(80, 872)
+position = Vector2(-210, 570)
 collision_mask = 7
 script = ExtResource("1_2lp5j")
 speed = 150.0
@@ -489,38 +489,6 @@ rotation = 3.1410513
 position = Vector2(-71, 890)
 rotation = 3.1410513
 
-[node name="Spike60" parent="Spikes" unique_id=732408580 instance=ExtResource("6_ybm0b")]
-position = Vector2(257, 582)
-rotation = 0.008054018
-
-[node name="Spike61" parent="Spikes" unique_id=1577672055 instance=ExtResource("6_ybm0b")]
-position = Vector2(237, 582)
-rotation = 0.008054018
-
-[node name="Spike62" parent="Spikes" unique_id=694835069 instance=ExtResource("6_ybm0b")]
-position = Vector2(257, 582)
-rotation = 0.008054018
-
-[node name="Spike63" parent="Spikes" unique_id=227246741 instance=ExtResource("6_ybm0b")]
-position = Vector2(237, 582)
-rotation = 0.008054018
-
-[node name="Spike64" parent="Spikes" unique_id=1735507019 instance=ExtResource("6_ybm0b")]
-position = Vector2(144, 582)
-rotation = -0.0014665909
-
-[node name="Spike65" parent="Spikes" unique_id=600887719 instance=ExtResource("6_ybm0b")]
-position = Vector2(124, 582)
-rotation = -0.0014665909
-
-[node name="Spike66" parent="Spikes" unique_id=266543520 instance=ExtResource("6_ybm0b")]
-position = Vector2(144, 582)
-rotation = -0.0014665909
-
-[node name="Spike67" parent="Spikes" unique_id=811222591 instance=ExtResource("6_ybm0b")]
-position = Vector2(124, 582)
-rotation = -0.0014665909
-
 [node name="Spike19" parent="Spikes" unique_id=914819640 instance=ExtResource("6_ybm0b")]
 position = Vector2(1593, 166)
 
@@ -595,9 +563,6 @@ position = Vector2(1123, -472)
 [node name="ChargeUnlock" parent="." unique_id=957935643 instance=ExtResource("11_o180a")]
 position = Vector2(2257, 55)
 
-[node name="ChargeUnlock2" parent="." unique_id=104863268 instance=ExtResource("11_o180a")]
-position = Vector2(-257, 458)
-
 [node name="ChargeDoor" parent="." unique_id=1253062699 instance=ExtResource("12_f6mdd")]
 position = Vector2(1041, -482)
 charge = 2
@@ -607,11 +572,6 @@ position = Vector2(-15, 576)
 charge = 2
 
 [node name="ChargeDoor3" parent="." unique_id=2046917415 instance=ExtResource("12_f6mdd")]
-position = Vector2(192, 622)
-rotation = -1.5707964
-charge = 1
-
-[node name="ChargeDoor4" parent="." unique_id=1743748502 instance=ExtResource("12_f6mdd")]
 position = Vector2(192, 622)
 rotation = -1.5707964
 charge = 1

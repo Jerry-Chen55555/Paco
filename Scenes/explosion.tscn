@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bgt1p4ejwbtd7" path="res://Scripts/explosion.gd" id="1_a801j"]
 [ext_resource type="Texture2D" uid="uid://dp1cgc8mt5shj" path="res://icon.svg" id="1_aayv4"]
+[ext_resource type="Texture2D" uid="uid://blkoir0wmximk" path="res://Art/Explosion Particle.png" id="3_k2xjm"]
+[ext_resource type="Texture2D" uid="uid://cph8pmux11xq5" path="res://Art/Star Particle.png" id="4_bvnfy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_esy5e"]
 radius = 17.029387
@@ -11,10 +13,46 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
+tracks/0/path = NodePath("Particles/Outer:emitting")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Particles/Inner:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Particles/Star:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -23,32 +61,68 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_a801j"]
 resource_name = "explode"
-length = 0.3
-tracks/0/type = "value"
+length = 0.5
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
+tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
-"transitions": PackedFloat32Array(0.3077861, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(2, 2)]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0.5),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
 "method": &"delete"
 }]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Particles/Outer:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Particles/Inner:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Particles/Star:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CollisionShape2D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(0.3077861, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4okmj"]
@@ -57,7 +131,92 @@ _data = {
 &"explode": SubResource("Animation_a801j")
 }
 
+[sub_resource type="Gradient" id="Gradient_61lnk"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.56657225)
+colors = PackedColorArray(1, 1, 1, 1, 0.06999999, 0.8605001, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sk3a6"]
+gradient = SubResource("Gradient_61lnk")
+
+[sub_resource type="Curve" id="Curve_14ogo"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 3.1707315), 0.0, -0.9631513, 0, 0, Vector2(0.8501228, 3.2249322), 0.0, 0.0, 0, 0, Vector2(1, 1.0569105), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_esy5e"]
+curve = SubResource("Curve_14ogo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ighom"]
+lifetime_randomness = 0.1
+particle_flag_align_y = true
+particle_flag_disable_z = true
+velocity_pivot = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_min = 60.0
+initial_velocity_max = 60.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -200.0
+linear_accel_max = -200.0
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_esy5e")
+color_ramp = SubResource("GradientTexture1D_sk3a6")
+hue_variation_min = -0.020000022
+hue_variation_max = 0.019999977
+
+[sub_resource type="Gradient" id="Gradient_48id1"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.04532578, 0.56373936)
+colors = PackedColorArray(0.07010834, 0.79923975, 1.0009145, 1, 0.9589405, 0.99213505, 1.0009047, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h4yxj"]
+gradient = SubResource("Gradient_48id1")
+
+[sub_resource type="Curve" id="Curve_021c3"]
+_limits = [0.0, 6.0, 0.0, 1.0]
+_data = [Vector2(0.009828009, 3.756098), 0.0, 1.0070708, 0, 0, Vector2(0.916462, 2.0325208), -3.2508912, -3.2508912, 0, 0, Vector2(1, 1.2357726), -13.490317, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_nlmwo"]
+curve = SubResource("Curve_021c3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fjw3j"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+velocity_pivot = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_min = 35.44
+initial_velocity_max = 75.439995
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(3, 3, 3)
+rotation_velocity_3d_max = Vector3(3, 3, 3)
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -317.3
+linear_accel_max = -282.69998
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_nlmwo")
+color_ramp = SubResource("GradientTexture1D_h4yxj")
+
+[sub_resource type="Curve" id="Curve_pyedb"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0.009828009, 0.609756), 0.0, 2.8930647, 0, 0, Vector2(1, 1.7886178), -1.1331997, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ckk73"]
+curve = SubResource("Curve_pyedb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_esy5e"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_ckk73")
+color = Color(0.56, 0.9706666, 1, 0.79607844)
+
 [node name="Explosion" type="Area2D" unique_id=168249455 node_paths=PackedStringArray("animation_player")]
+scale = Vector2(1.96474, 1.96474)
 collision_layer = 0
 script = ExtResource("1_a801j")
 boost_velocity_per_charge = 90.0
@@ -72,9 +231,40 @@ shape = SubResource("CircleShape2D_esy5e")
 libraries/ = SubResource("AnimationLibrary_4okmj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=348067307]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=859504324]
 scale = Vector2(0.26562497, 0.265625)
 texture = ExtResource("1_aayv4")
+
+[node name="Particles" type="Node2D" parent="." unique_id=2022269798]
+
+[node name="Outer" type="GPUParticles2D" parent="Particles" unique_id=1724414172]
+z_index = 7
+texture_filter = 1
+emitting = false
+amount = 20
+texture = ExtResource("3_k2xjm")
+lifetime = 0.5
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_ighom")
+
+[node name="Inner" type="GPUParticles2D" parent="Particles" unique_id=1892564298]
+z_index = 6
+emitting = false
+amount = 40
+lifetime = 0.5
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_fjw3j")
+
+[node name="Star" type="GPUParticles2D" parent="Particles" unique_id=860860230]
+z_index = 5
+texture_filter = 1
+emitting = false
+amount = 1
+texture = ExtResource("4_bvnfy")
+lifetime = 0.5
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_esy5e")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

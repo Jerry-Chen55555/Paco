@@ -12,6 +12,7 @@ func release(release_velocity : Vector2, charge):
 	released = true
 	
 	var overlapping_bodies = get_overlapping_bodies()
+	print(overlapping_bodies)
 	for body in overlapping_bodies:
 		if body.is_in_group("ChargeDoor"):
 			if (current_charge >= body.charge):

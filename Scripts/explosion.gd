@@ -15,6 +15,7 @@ func create_with_charge(charge, scale_based_on_charge):
 	current_charge = charge
 	boost_velocity = base_boost_velocity + current_charge * boost_velocity_per_charge
 	get_node("Sprite2D").scale = scale_based_on_charge
+	get_node("Particles").scale = scale_based_on_charge
 	get_node("CollisionShape2D").scale = scale_based_on_charge
 	
 	animation_player.play("explode")
