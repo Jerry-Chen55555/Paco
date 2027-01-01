@@ -308,7 +308,7 @@ tile_map_data = PackedByteArray("AAD5/wUAAAAEAAQAAAD6/wUAAAAEAAQAAAD7/wUAAAAEAAQ
 tile_set = SubResource("TileSet_esy5e")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1167148652 node_paths=PackedStringArray("animation_player", "player_sprite", "bomb_holder", "initial_checkpoint") groups=["Player"]]
-position = Vector2(-334, 560)
+position = Vector2(-191, 143)
 collision_mask = 7
 script = ExtResource("1_2lp5j")
 speed = 150.0
@@ -343,6 +343,7 @@ libraries/ = SubResource("AnimationLibrary_rhonb")
 [node name="BombHolder" type="Node2D" parent="Player" unique_id=1294903394]
 position = Vector2(0, -26)
 script = ExtResource("4_wvkut")
+max_charge = 0
 
 [node name="Checkpoint0" type="Area2D" parent="." unique_id=1827735850 node_paths=PackedStringArray("animation_player")]
 visible = false
